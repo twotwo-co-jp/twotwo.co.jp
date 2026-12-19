@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import {
   NavigationMenu,
@@ -9,7 +9,6 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 import { useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
 import { navigationItemStyle } from "@/components/layouts/nav-styles";
 import { NAV_LINKS } from "@/components/layouts/nav-config";
 

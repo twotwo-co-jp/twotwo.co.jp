@@ -72,5 +72,20 @@
     },
     "contact": {
         "title": "联系我们"
+    },
+    "meta": {
+        "siteDescription": "株式会社TWOTWO位于东京西日暮里，提供系统开发、技术咨询和IT解决方案。",
+        "about": {
+            "title": "公司概要",
+            "description": "株式会社TWOTWO公司概要：所在地、成立时间、业务内容与交通方式。"
+        },
+        "services": {
+            "title": "我们的服务",
+            "description": "提供Web、移动、桌面系统开发，技术咨询，以及云、AI等IT解决方案。"
+        },
+        "contact": {
+            "title": "联系我们",
+            "description": "联系株式会社TWOTWO，欢迎通过邮件或电话咨询。"
+        }
     }
 }

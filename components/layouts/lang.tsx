@@ -10,19 +10,19 @@ import {
 import { useTranslations } from "next-intl";
 import ReactCountryFlag from "react-country-flag";
 import { ChevronDown } from "lucide-react";
-import { setLanguage } from "@/app/actions";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "@/i18n/navigation";
+import type { Locale } from "@/lib/i18n";
 
 export function ChangeLanguage({ locale }: { locale: string }) {
   const t = useTranslations("i18n");
   const router = useRouter();
+  const pathname = usePathname();
   const countryCode = locale === "zh" ? "CN" : locale === "en" ? "US" : "JP";
   const localeName =
     locale === "zh" ? "简体中文" : locale === "en" ? "English" : "日本語";
 
-  const handleLanguageChange = async (newLocale: string) => {
-    await setLanguage(newLocale);
-    router.refresh();
+  const handleLanguageChange = (newLocale: Locale) => {
+    router.replace(pathname, { locale: newLocale });
   };
 
   return (

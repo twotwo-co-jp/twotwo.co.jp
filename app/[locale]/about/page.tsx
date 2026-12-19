@@ -1,22 +1,37 @@
 import { Metadata } from "next";
 import { useTranslations } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { routing } from "@/i18n/routing";
+import { buildMetadata } from "@/lib/seo";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const titles = { ja: "企業情報", zh: "公司概要", en: "About Us" };
-  const descriptions = {
-    ja: "株式会社TWOTWOの会社概要です。",
-    zh: "株式会社TWOTWO公司概要。",
-    en: "Company information for TWOTWO Co., Ltd.",
-  };
-  return {
-    title: titles[locale as keyof typeof titles] ?? "企業情報",
-    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.ja,
-  };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "meta.about" });
+  return buildMetadata({
+    locale,
+    path: "/about",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
-export default function About() {
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <About />;
+}
+
+function About() {
   const t = useTranslations("about");
 
   return (

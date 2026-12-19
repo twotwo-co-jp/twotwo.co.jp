@@ -1,23 +1,38 @@
 import { Metadata } from "next"
 import { useTranslations } from "next-intl"
-import { getLocale } from "next-intl/server"
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { routing } from "@/i18n/routing";
+import { buildMetadata } from "@/lib/seo";
 import { Mail, PhoneCall } from "lucide-react"
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const titles = { ja: "お問い合わせ", zh: "联系我们", en: "Contact Us" };
-  const descriptions = {
-    ja: "株式会社TWOTWOへのお問い合わせはこちら。",
-    zh: "联系株式会社TWOTWO。",
-    en: "Contact TWOTWO Co., Ltd.",
-  };
-  return {
-    title: titles[locale as keyof typeof titles] ?? "お問い合わせ",
-    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.ja,
-  };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "meta.contact" });
+  return buildMetadata({
+    locale,
+    path: "/contact",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
-export default function Contact() {
+export default async function ContactPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <Contact />;
+}
+
+function Contact() {
   const t = useTranslations('contact')
   return (
     <div className="flex flex-col items-center justify-center space-y-8 p-4">

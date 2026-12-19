@@ -72,5 +72,20 @@
     },
     "contact": {
         "title": "Contact Us"
+    },
+    "meta": {
+        "siteDescription": "TWOTWO Co., Ltd. is based in Nishi-Nippori, Tokyo, providing system development, technical consulting and IT solutions.",
+        "about": {
+            "title": "About Us",
+            "description": "Company information for TWOTWO Co., Ltd.: location, founding date, business and access."
+        },
+        "services": {
+            "title": "Our Services",
+            "description": "Web, mobile and desktop system development, technical consulting, and IT solutions including cloud and AI."
+        },
+        "contact": {
+            "title": "Contact Us",
+            "description": "Contact TWOTWO Co., Ltd. by email or phone."
+        }
     }
 }

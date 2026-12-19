@@ -1,13 +1,15 @@
-import {getRequestConfig} from 'next-intl/server';
-import { cookies } from 'next/headers';
-import { VALID_LOCALES, type Locale } from '@/lib/i18n';
+import { getRequestConfig } from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { routing } from "./routing";
 
-export default getRequestConfig(async () => {
-  const rawLocale = (await cookies()).get('NEXT_LOCALE')?.value;
-  const locale: Locale = VALID_LOCALES.includes(rawLocale as Locale) ? rawLocale as Locale : 'ja';
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale;
+  const locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
 
   return {
     locale,
-    messages: (await import(`@/messages/${locale}.json`)).default
+    messages: (await import(`@/messages/${locale}.json`)).default,
   };
 });
